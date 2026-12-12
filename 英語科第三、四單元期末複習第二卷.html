@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語科第三、四單元期末複習第二卷</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fredoka for playful kid-friendly headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f0f7ff;
+      user-select: none;
+    }
+    .font-fun {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+    /* Custom Keyframe Animations for Story Theater */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes driveTram {
+      0% { transform: translateX(-120px); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(-120px); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+      50% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+    .animate-tram { animation: driveTram 8s ease-in-out infinite; }
+    .animate-spin-slow { animation: spinSlow 12s linear infinite; }
+    .animate-pop { animation: bouncePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .speaking-highlight {
+      background-color: #fef08a;
+      border-color: #eab308;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px -4px rgba(234, 179, 8, 0.35);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-yellow-400 text-indigo-900 flex items-center justify-center font-fun text-2xl font-bold shadow-md">
+          HW7
+        </div>
+        <div>
+          <h1 class="font-fun text-xl md:text-2xl font-bold tracking-wide">Hello, World! 7 英語冒險樂園</h1>
+          <p class="text-xs text-blue-100">動畫劇場 ＋ 英語發音口白 ＋ 重點寶典 ＋ 75題分級大挑戰</p>
+        </div>
+      </div>
+
+      <!-- Unit Selector Tabs -->
+      <div class="flex bg-indigo-900/40 p-1.5 rounded-2xl backdrop-blur-sm gap-1 w-full md:w-auto justify-center">
+        <button onclick="switchUnit('u3')" id="btn-unit-u3" class="unit-tab flex-1 md:flex-none px-4 py-2 rounded-xl font-bold text-sm transition-all bg-white text-indigo-700 shadow">
+          🎵 Unit 3 休閒活動
+        </button>
+        <button onclick="switchUnit('u4')" id="btn-unit-u4" class="unit-tab flex-1 md:flex-none px-4 py-2 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/20">
+          ⏰ Unit 4 日常作息
+        </button>
+        <button onclick="switchUnit('r2')" id="btn-unit-r2" class="unit-tab flex-1 md:flex-none px-4 py-2 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/20">
+          🛸 Review 2 總複習
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-Navigation & Voice Control Bar -->
+  <div class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- 3 Learning Stages -->
+      <div class="flex items-center gap-2 overflow-x-auto py-1">
+        <button onclick="switchStage('story')" id="tab-story" class="stage-btn px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 bg-amber-100 text-amber-800 border-2 border-amber-400 shadow-sm">
+          🎬 1. 故事動畫與口白
+        </button>
+        <button onclick="switchStage('keypoints')" id="tab-keypoints" class="stage-btn px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200">
+          💡 2. 重點提示寶典
+        </button>
+        <button onclick="switchStage('quiz')" id="tab-quiz" class="stage-btn px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200">
+          🏆 3. 25題分級測驗
+        </button>
+      </div>
+
+      <!-- Global Voice Speed & Star Counter -->
+      <div class="flex items-center gap-3 ml-auto">
+        <div class="flex items-center bg-slate-100 rounded-xl p-1 text-xs font-bold">
+          <span class="px-2 text-slate-500">語速:</span>
+          <button onclick="setSpeechRate(0.95)" id="rate-normal" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white transition">正常</button>
+          <button onclick="setSpeechRate(0.7)" id="rate-slow" class="px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-200 transition">慢速清晰</button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-yellow-100 border border-yellow-300 px-3 py-1.5 rounded-xl font-bold text-amber-800 text-sm">
+          <span>⭐</span>
+          <span id="total-stars">0</span>
+          <span class="text-xs font-normal text-amber-700">/ 75</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Stage 1: Story Animation & Voiceover -->
+    <section id="section-story" class="space-y-6 animate-pop"></section>
+
+    <!-- Stage 2: Key Points & Interactive Grammar -->
+    <section id="section-keypoints" class="hidden space-y-6 animate-pop"></section>
+
+    <!-- Stage 3: 25-Question Tiered Quiz Arena -->
+    <section id="section-quiz" class="hidden space-y-6 animate-pop"></section>
+  </main>
+
+  <!-- Custom Toast Notification Box (No alert() used) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-content" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">訊息提示</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 text-slate-300 text-center py-4 text-xs mt-10">
+    <p>Hello, World! Book 7 (Unit 3, Unit 4, Review 2) 國小英語互動學習系統 • 內建 Web Speech 語音引擎與即時音效回饋</p>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. SOUND EFFECTS ENGINE (Web Audio API - Zero External MP3 Needed)
+       ========================================================================== */
+    const AudioFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+      },
+      playTone(freq, type, duration, delay = 0) {
+        try {
+          this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(0.18, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) { /* Ignore audio policy block if any */ }
+      },
+      correct() {
+        this.playTone(523.25, 'sine', 0.15, 0);     // C5
+        this.playTone(659.25, 'sine', 0.15, 0.1);   // E5
+        this.playTone(783.99, 'sine', 0.3, 0.2);    // G5
+      },
+      wrong() {
+        this.playTone(260, 'triangle', 0.2, 0);
+        this.playTone(210, 'triangle', 0.3, 0.15);
+      },
+      click() {
+        this.playTone(600, 'sine', 0.06, 0);
+      },
+      fanfare() {
+        this.playTone(523.25, 'triangle', 0.15, 0);
+        this.playTone(659.25, 'triangle', 0.15, 0.12);
+        this.playTone(783.99, 'triangle', 0.15, 0.24);
+        this.playTone(1046.50, 'triangle', 0.45, 0.36);
+      }
+    };
+
+    /* ==========================================================================
+       2. SPEECH SYNTHESIS ENGINE (Web Speech API)
+       ========================================================================== */
+    let speechRate = 0.95;
+    let isAutoPlaying = false;
+    let autoPlayTimer = null;
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      AudioFX.click();
+      document.getElementById('rate-normal').className = rate === 0.95
+        ? 'px-2.5 py-1 rounded-lg bg-blue-600 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-200 transition';
+      document.getElementById('rate-slow').className = rate === 0.7
+        ? 'px-2.5 py-1 rounded-lg bg-blue-600 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-200 transition';
+      showToast(rate === 0.7 ? '已切換為慢速清晰發音 (0.7x)' : '已切換為正常語速 (0.95x)', '🔊');
+    }
+
+    function speakText(text, pitch = 1.0, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能', '⚠️');
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = speechRate;
+      utter.pitch = pitch;
+
+      // Prefer a pleasant English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Female')))
+                   || voices.find(v => v.lang.includes('en'));
+      if (enVoice) utter.voice = enVoice;
+
+      utter.onend = () => {
+        if (onEndCallback) onEndCallback();
+      };
+      utter.onerror = () => {
+        if (onEndCallback) onEndCallback();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAutoPlay() {
+      isAutoPlaying = false;
+      if (autoPlayTimer) clearTimeout(autoPlayTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.dialogue-card').forEach(el => el.classList.remove('speaking-highlight'));
+      const btn = document.getElementById('btn-autoplay-story');
+      if (btn) {
+        btn.innerHTML = '▶️ 自動播放動畫與口白';
+        btn.classList.replace('bg-rose-600', 'bg-emerald-600');
+      }
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM DATA FOR UNIT 3, UNIT 4 & REVIEW 2
+       ========================================================================== */
+    const CURRICULUM = {
+      u3: {
+        title: "Unit 3: What Do You Do in Your Free Time?",
+        subtitle: "維也納音樂之都探險 & 休閒活動",
+        themeColor: "indigo",
+        svgScene: `
+          <svg viewBox="0 0 800 260" class="w-full h-56 md:h-64 rounded-2xl bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-200 border-2 border-indigo-200 shadow-inner">
+            <!-- Sun & Clouds -->
+            <circle cx="710" cy="55" r="32" fill="#fde047" class="animate-pulse"/>
+            <g class="animate-float">
+              <ellipse cx="150" cy="50" rx="45" ry="18" fill="#ffffff" opacity="0.9"/>
+              <ellipse cx="180" cy="45" rx="35" ry="15" fill="#ffffff" opacity="0.9"/>
+              <ellipse cx="520" cy="65" rx="50" ry="16" fill="#ffffff" opacity="0.85"/>
+            </g>
+            <!-- Vienna Opera House Silhouette -->
+            <rect x="260" y="75" width="280" height="115" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+            <polygon points="250,75 400,30 550,75" fill="#f59e0b"/>
+            <rect x="300" y="105" width="35" height="55" rx="16" fill="#78350f"/>
+            <rect x="382" y="105" width="35" height="55" rx="16" fill="#78350f"/>
+            <rect x="465" y="105" width="35" height="55" rx="16" fill="#78350f"/>
+            <text x="400" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">VIENNA OPERA HOUSE</text>
+            <!-- Floating Music Notes -->
+            <text x="210" y="110" font-size="28" fill="#ec4899" class="animate-float">🎵</text>
+            <text x="570" y="100" font-size="30" fill="#8b5cf6" class="animate-float">🎶</text>
+            <!-- Ground & Tram Track -->
+            <rect x="0" y="190" width="800" height="70" fill="#4ade80"/>
+            <line x1="0" y1="225" x2="800" y2="225" stroke="#475569" stroke-width="6"/>
+            <!-- Animated Vienna Tram -->
+            <g class="animate-tram">
+              <rect x="80" y="175" width="140" height="46" rx="10" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <rect x="95" y="185" width="25" height="18" rx="3" fill="#e0f2fe"/>
+              <rect x="130" y="185" width="25" height="18" rx="3" fill="#e0f2fe"/>
+              <rect x="165" y="185" width="25" height="18" rx="3" fill="#e0f2fe"/>
+              <circle cx="110" cy="223" r="8" fill="#1e293b"/>
+              <circle cx="190" cy="223" r="8" fill="#1e293b"/>
+              <text x="150" y="214" text-anchor="middle" font-size="10" font-weight="bold" fill="white">VIENNA TRAM</text>
+            </g>
+            <!-- Characters -->
+            <g transform="translate(610, 145)">
+              <circle cx="25" cy="18" r="16" fill="#fde68a"/>
+              <path d="M10,12 Q25,-5 40,12" fill="#e2e8f0"/>
+              <rect x="12" y="34" width="26" height="35" rx="6" fill="#dc2626"/>
+              <text x="25" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Mozart 🎻</text>
+            </g>
+            <g transform="translate(685, 145)">
+              <circle cx="25" cy="18" r="16" fill="#fde68a"/>
+              <path d="M8,15 Q25,-6 42,15" fill="#1e293b"/>
+              <rect x="12" y="34" width="26" height="35" rx="6" fill="#1e293b"/>
+              <text x="25" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Beethoven 🎹</text>
+            </g>
+          </svg>
+        `,
+        dialogues: [
+          { speaker: "Amy", avatar: "👧", pitch: 1.2, en: "Oh, Vienna! It's the city of music! Let's go to the opera house.", zh: "喔，維也納！這是音樂之都！我們去歌劇院吧。" },
+          { speaker: "Rocky", avatar: "👦", pitch: 1.05, en: "How can we go there? We can go there by tram. Look!", zh: "我們怎麼去那裡？我們可以搭電車去。看！" },
+          { speaker: "Mozart", avatar: "🎼", pitch: 0.9, en: "Welcome! This is Beethoven. He plays the piano in his free time.", zh: "歡迎！這位是貝多芬。他在空閒時間彈鋼琴。" },
+          { speaker: "Amy", avatar: "👧", pitch: 1.2, en: "What does Mozart do in his free time? He writes music in his free time!", zh: "莫札特在空閒時間做什麼？他在空閒時間創作音樂！" },
+          { speaker: "Teddy", avatar: "🧢", pitch: 1.1, en: "I watch TV in my free time. Look! Rocky plays baseball on weekends!", zh: "我在空閒時間看電視。看！Rocky 週末打棒球！" }
+        ],
+        summaryTitle: "🎙️ 動畫後英語發音口白：維也納故事大回顧 (Story Recap)",
+        summaryEn: "Abu and his friends are in Vienna, the city of music. First, they go to an opera house by tram. Then, they meet Mozart and Beethoven. Mozart writes music, and Beethoven plays the piano. Teddy watches TV, and Rocky plays baseball on weekends. Finally, Abu turns into a TV. It's amazing!",
+        summaryZh: "Abu 和朋友們在音樂之都維也納。首先他們搭電車去歌劇院，接著遇見了莫札特和貝多芬。莫札特寫音樂，貝多芬彈鋼琴。Teddy 看電視，而 Rocky 週末打棒球。最後 Abu 變成了一台電視，真是太神奇了！",
+        vocab: [
+          { en: "go jogging", zh: "去慢跑", icon: "🏃‍♂️" },
+          { en: "listen to music", zh: "聽音樂", icon: "🎧" },
+          { en: "play baseball", zh: "打棒球", icon: "⚾" },
+          { en: "play basketball", zh: "打籃球", icon: "🏀" },
+          { en: "ride a bike", zh: "騎腳踏車", icon: "🚴‍♀️" },
+          { en: "study English", zh: "讀英文", icon: "📖" },
+          { en: "surf the Internet", zh: "上網", icon: "💻" },
+          { en: "watch TV", zh: "看電視", icon: "📺" }
+        ],
+        phonics: [
+          { group: "oi /ɔɪ/", words: ["coin (硬幣)", "oil (油)", "point (指)", "soil (土壤)", "noise (噪音)"] },
+          { group: "oy /ɔɪ/", words: ["boy (男孩)", "joy (喜悅)", "soybeans (黃豆)", "toy (玩具)"] }
+        ],
+        grammarTip: {
+          title: "文法魔法變身器：第三人稱單數動詞變化",
+          desc: "當主詞是 He / She / It 或單一個人名（如 Mozart）時，現在簡單式動詞字尾要變化喔！",
+          rules: [
+            { rule: "一般動詞 + s", ex: "play → plays / ride → rides / surf → surfs" },
+            { rule: "字尾 o, ch, sh + es", ex: "go → goes / watch → watches" },
+            { rule: "子音 + y → 去 y + ies", ex: "study → studies / fly → flies" }
+          ]
+        }
+      },
+      u4: {
+        title: "Unit 4: What Time Do You Get Up?",
+        subtitle: "北極圈聖誕老人村 & 每日作息時間表",
+        themeColor: "sky",
+        svgScene: `
+          <svg viewBox="0 0 800 260" class="w-full h-56 md:h-64 rounded-2xl bg-gradient-to-b from-indigo-900 via-blue-800 to-sky-100 border-2 border-sky-300 shadow-inner">
+            <!-- Aurora & Stars -->
+            <path d="M50,40 Q250,10 450,45 T750,30" fill="none" stroke="#34d399" stroke-width="14" opacity="0.35"/>
+            <circle cx="120" cy="35" r="3" fill="#fef08a"/>
+            <circle cx="310" cy="25" r="3" fill="#fef08a"/>
+            <circle cx="620" cy="40" r="4" fill="#fef08a"/>
+            <!-- Santa's Cabin -->
+            <rect x="80" y="95" width="190" height="105" rx="6" fill="#b91c1c" stroke="#fef2f2" stroke-width="3"/>
+            <polygon points="65,95 175,40 285,95" fill="#ffffff"/>
+            <rect x="155" y="135" width="40" height="65" fill="#78350f"/>
+            <text x="175" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#fef08a">SANTA PARK</text>
+            <!-- Clock Tower -->
+            <circle cx="400" cy="95" r="42" fill="#ffffff" stroke="#0284c7" stroke-width="5"/>
+            <line x1="400" y1="95" x2="400" y2="65" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <line x1="400" y1="95" x2="425" y2="95" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <text x="400" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">ARCTIC CIRCLE</text>
+            <!-- Snow Ground -->
+            <rect x="0" y="195" width="800" height="65" fill="#f8fafc"/>
+            <!-- Elf Joy & Santa -->
+            <g transform="translate(510, 140)" class="animate-float">
+              <polygon points="25,0 10,25 40,25" fill="#16a34a"/>
+              <circle cx="25" cy="32" r="14" fill="#fde68a"/>
+              <rect x="14" y="46" width="22" height="30" rx="5" fill="#16a34a"/>
+              <text x="25" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Elf Joy 🎁</text>
+            </g>
+            <g transform="translate(640, 135)">
+              <polygon points="30,0 12,26 48,26" fill="#dc2626"/>
+              <circle cx="30" cy="34" r="16" fill="#fde68a"/>
+              <ellipse cx="30" cy="44" rx="16" ry="10" fill="#ffffff"/>
+              <rect x="14" y="50" width="32" height="32" rx="8" fill="#dc2626"/>
+              <text x="30" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Santa (-10°C) ❄️</text>
+            </g>
+          </svg>
+        `,
+        dialogues: [
+          { speaker: "Joy (Elf)", avatar: "🧝", pitch: 1.25, en: "Welcome to SantaPark in the Arctic Circle! I get up at eight o'clock.", zh: "歡迎來到北極圈的聖誕樂園！我八點起床。" },
+          { speaker: "Leo (Elf)", avatar: "🎅", pitch: 1.0, en: "After breakfast, I walk the reindeer, and Joy makes a snowman.", zh: "早餐後，我遛馴鹿，而 Joy 堆雪人。" },
+          { speaker: "Leo (Elf)", avatar: "🎅", pitch: 1.0, en: "What does Joy do at elf school? She wraps gifts!", zh: "Joy 在精靈學校做什麼？她包裝禮物！" },
+          { speaker: "Joy (Elf)", avatar: "🧝", pitch: 1.25, en: "What time does Santa go home? He goes home at twelve o'clock.", zh: "聖誕老人幾點回家？他十二點回家。" },
+          { speaker: "Joy (Elf)", avatar: "🧝", pitch: 1.25, en: "In his free time, Santa takes an ice bath at minus ten degrees!", zh: "在空閒時間，聖誕老人會在零下十度洗冰浴！" }
+        ],
+        summaryTitle: "🎙️ 動畫後英語發音口白：小精靈 Joy 的快樂星期五 (Joy's Favorite Day)",
+        summaryEn: "Hi, I'm Joy. Friday is my favorite day! I get up at eight and have breakfast in the yard. After breakfast, I usually make a snowman. Then, I go to school at ten. I wrap gifts at two o'clock. At five, I go home and have dinner at six thirty. I go to bed at nine thirty. What a busy day!",
+        summaryZh: "嗨，我是 Joy。星期五是我最喜歡的一天！我八點起床並在院子吃早餐。早餐後我通常會堆雪人，然後十點去上學。我兩點包裝禮物，五點回家，六點半吃晚餐。我在九點半上床睡覺。真是忙碌的一天！",
+        vocab: [
+          { en: "get up", zh: "起床", icon: "⏰" },
+          { en: "go to school", zh: "去上學", icon: "🏫" },
+          { en: "have lunch", zh: "吃午餐", icon: "🍱" },
+          { en: "go home", zh: "回家", icon: "🏠" },
+          { en: "do my homework", zh: "寫功課", icon: "✍️" },
+          { en: "have dinner", zh: "吃晚餐", icon: "🍝" },
+          { en: "take a shower", zh: "淋浴洗澡", icon: "🚿" },
+          { en: "go to bed", zh: "上床睡覺", icon: "🛏️" }
+        ],
+        phonics: [
+          { group: "ou /aʊ/", words: ["bounce (彈跳)", "cloud (雲)", "house (房子)", "shout (大喊)", "loud (大聲的)"] },
+          { group: "ow /aʊ/", words: ["clown (小丑)", "crowd (人群)", "owl (貓頭鷹)", "shower (淋浴)"] }
+        ],
+        grammarTip: {
+          title: "時間問答與 a.m. / p.m. 黃金法則",
+          desc: "詢問時間用 What time do / does...? 回答時間點前面一定要加上介系詞 at！",
+          rules: [
+            { rule: "問句助動詞", ex: "What time do you get up? / What time does he go home?" },
+            { rule: "不規則三單動詞", ex: "have → has (She has lunch at 12:00.) / do → does" },
+            { rule: "上午與下午區分", ex: "7:00 a.m. (上午七點) / 6:30 p.m. (晚上六點半)" }
+          ]
+        }
+      },
+      r2: {
+        title: "Review 2: 外星時差與週末作息大整合",
+        subtitle: "Unit 3 & Unit 4 跨單元總複習",
+        themeColor: "purple",
+        svgScene: `
+          <svg viewBox="0 0 800 260" class="w-full h-56 md:h-64 rounded-2xl bg-gradient-to-b from-purple-950 via-indigo-900 to-emerald-800 border-2 border-purple-300 shadow-inner">
+            <!-- Stars & Planets -->
+            <circle cx="140" cy="60" r="24" fill="#fb923c"/>
+            <ellipse cx="140" cy="60" rx="42" ry="8" fill="none" stroke="#fde047" stroke-width="3"/>
+            <circle cx="650" cy="50" r="18" fill="#38bdf8"/>
+            <circle cx="280" cy="35" r="3" fill="white"/>
+            <circle cx="510" cy="30" r="3" fill="white"/>
+            <!-- Animated Spaceship -->
+            <g class="animate-float" transform="translate(330, 35)">
+              <ellipse cx="70" cy="45" rx="65" ry="22" fill="#94a3b8" stroke="#e2e8f0" stroke-width="3"/>
+              <path d="M35,38 Q70,0 105,38" fill="#38bdf8" opacity="0.85"/>
+              <circle cx="35" cy="48" r="5" fill="#facc15"/>
+              <circle cx="70" cy="52" r="5" fill="#f43f5e"/>
+              <circle cx="105" cy="48" r="5" fill="#4ade80"/>
+              <text x="70" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#fde047">PARENTS' SPACESHIP</text>
+            </g>
+            <!-- Ground -->
+            <rect x="0" y="195" width="800" height="65" fill="#10b981"/>
+            <!-- Characters: Little Witch, Milo, Iron Boy -->
+            <g transform="translate(180, 140)">
+              <polygon points="25,0 5,25 45,25" fill="#ec4899"/>
+              <circle cx="25" cy="34" r="14" fill="#fde68a"/>
+              <rect x="13" y="48" width="24" height="30" rx="6" fill="#db2777"/>
+              <text x="25" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Little Witch</text>
+            </g>
+            <g transform="translate(375, 145)" class="animate-float">
+              <ellipse cx="25" cy="35" rx="22" ry="26" fill="#facc15"/>
+              <circle cx="18" cy="30" r="4" fill="#1e293b"/>
+              <circle cx="32" cy="30" r="4" fill="#1e293b"/>
+              <text x="25" y="85" text-anchor="middle" font-size="11" font-weight="bold" fill="#fef08a">Alien Milo 👽</text>
+            </g>
+            <g transform="translate(560, 140)">
+              <circle cx="25" cy="24" r="15" fill="#fde68a"/>
+              <rect x="12" y="40" width="26" height="35" rx="6" fill="#3b82f6"/>
+              <text x="25" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Iron Boy</text>
+            </g>
+          </svg>
+        `,
+        dialogues: [
+          { speaker: "Little Witch", avatar: "🧙‍♀️", pitch: 1.2, en: "You look tired, Milo. What time do you get up?", zh: "Milo 你看起來好累。你幾點起床？" },
+          { speaker: "Milo", avatar: "👾", pitch: 1.3, en: "I get up at 2 p.m. and go to school at 3 p.m. your time.", zh: "我在你們時間的下午兩點起床，三點去上學。" },
+          { speaker: "Little Witch", avatar: "🧙‍♀️", pitch: 1.2, en: "What do you do in your free time?", zh: "你在空閒時間做什麼？" },
+          { speaker: "Milo", avatar: "👾", pitch: 1.3, en: "Well... I go swimming in my free time. I also study English and Chinese.", zh: "嗯……我在空閒時間去游泳。我也學英文和中文。" },
+          { speaker: "Iron Boy", avatar: "🤖", pitch: 0.95, en: "Hey, guys. Whose spaceship is that? Uh-oh! It's Milo's parents' spaceship!", zh: "嘿，各位。那是誰的太空船？糟糕！是 Milo 爸媽的太空船！" }
+        ],
+        summaryTitle: "🎙️ 動畫後英語發音口白：Adam 的週末作息計畫 (Adam's Weekend Schedule)",
+        summaryEn: "My name is Adam. I get up at nine thirty on weekends. I usually have a fried egg on toast and milk for breakfast. After breakfast, I play with my dog. I have lunch at twelve thirty. In the afternoon, I usually ride a bike or play basketball with my sister. Then I have dinner at six thirty. At eleven, I go to bed.",
+        summaryZh: "我叫 Adam。我週末九點半起床，早餐通常吃煎蛋吐司和牛奶。早餐後我跟小狗玩，十二點半吃午餐。下午我通常跟妹妹騎單車或打籃球，六點半吃晚餐，十一點上床睡覺。",
+        vocab: [
+          { en: "an egg pancake", zh: "蛋餅", icon: "🌯" },
+          { en: "soy milk", zh: "豆漿", icon: "🥛" },
+          { en: "fried egg on toast", zh: "煎蛋吐司", icon: "🍳" },
+          { en: "noodles and soup", zh: "麵和湯", icon: "🍜" },
+          { en: "go swimming", zh: "去游泳", icon: "🏊‍♂️" },
+          { en: "walk the dog", zh: "遛狗", icon: "🐕" },
+          { en: "in the morning", zh: "在早上", icon: "🌅" },
+          { en: "in the afternoon", zh: "在下午", icon: "☀️" }
+        ],
+        phonics: [
+          { group: "oi / oy 總複習", words: ["coin", "soy", "noise", "toy", "joy", "oyster", "cowboy"] },
+          { group: "ou / ow 總複習", words: ["mouse", "crowd", "shout", "flower", "tower", "brown", "owl"] }
+        ],
+        grammarTip: {
+          title: "時間介系詞與所有格總整理",
+          desc: "寫週末作息短文時，記得「特定時間點用 at」、「早上下午晚上用 in」喔！",
+          rules: [
+            { rule: "時間點用 at", ex: "at 9:30 a.m. / at 11:00 p.m. / at night" },
+            { rule: "時段用 in the...", ex: "in the morning / in the afternoon / in the evening" },
+            { rule: "複數名詞所有格", ex: "my parents' spaceship (爸媽共有的太空船，s 後加 ' )" }
+          ]
+        }
+      }
+    };
+
+    /* ==========================================================================
+       4. COMPLETE 75-QUESTION TIERED QUIZ BANK (25 PER UNIT: 10 Base, 10 Mid, 5 Hard)
+       Supported Types:
+       - 'mc': Multiple Choice (text or audio prompt)
+       - 'phonics_fill': Click missing vowel letters (oi/oy/ou/ow)
+       - 'clock': Interactive Analog Clock Setter
+       - 'builder': Sentence Train Word Order Builder
+       - 'sorter': Category Drag/Click Bucket Sorter
+       - 'detective': Grammar Error Spotter & Fixer
+       ========================================================================== */
+    const QUIZ_BANK = {
+      u3: [
+        // --- LEVEL 1: BASE (10 Questions) ---
+        { level: 1, type: 'mc', audio: 'coin', prompt: '🔊 點擊播放語音，選出你聽到的 Phonics 單字：', options: ['corn', 'coin', 'cone'], answer: 'coin', explain: 'oi 發 /ɔɪ/ 的音，coin 是「硬幣」。' },
+        { level: 1, type: 'mc', audio: 'noise', prompt: '🔊 點擊播放語音，選出你聽到的單字：', options: ['nice', 'nose', 'noise'], answer: 'noise', explain: 'noise 意為「噪音」，字尾 e 不發音。' },
+        { level: 1, type: 'phonics_fill', audio: 'soybeans', icon: '🫘', wordBefore: 's', wordAfter: 'beans', hint: '黃豆', choices: ['oi', 'oy', 'ou', 'ow'], answer: 'oy', explain: 'soybeans（黃豆）使用 oy 拼寫。' },
+        { level: 1, type: 'phonics_fill', audio: 'soil', icon: '🌱', wordBefore: 's', wordAfter: 'l', hint: '土壤', choices: ['oi', 'oy', 'ou', 'ow'], answer: 'oi', explain: 'soil（土壤）使用 oi 拼寫。' },
+        { level: 1, type: 'mc', icon: '🎧', prompt: '看圖選出正確的休閒活動片語：', options: ['listen to music', 'surf the Internet', 'go jogging'], answer: 'listen to music', explain: 'listen to music 是「聽音樂」。' },
+        { level: 1, type: 'mc', icon: '🚴‍♀️', prompt: '看圖選出正確的休閒活動片語：', options: ['play baseball', 'ride a bike', 'watch TV'], answer: 'ride a bike', explain: 'ride a bike 是「騎腳踏車」。' },
+        { level: 1, type: 'mc', audio: 'I surf the Internet in my free time.', prompt: '🔊 聽句子，選出主角在空閒時間做的活動：', options: ['💻 上網 (surf the Internet)', '🏃‍♂️ 慢跑 (go jogging)', '📺 看電視 (watch TV)'], answer: '💻 上網 (surf the Internet)', explain: '句子說的是 surf the Internet（上網）。' },
+        { level: 1, type: 'mc', prompt: '對話配對：A: What do you do in your free time?  B: __________', options: ['I go jogging.', 'He goes jogging.', 'At six o’clock.'], answer: 'I go jogging.', explain: '用 you 問，回答要用第一人稱 I，動詞用原形 go。' },
+        { level: 1, type: 'mc', prompt: '故事理解：在 Unit 3 故事中，大家搭乘什麼交通工具去維也納歌劇院？', options: ['By bus', 'By tram', 'By bike'], answer: 'By tram', explain: '課文第 5 句：We can go there by tram.（搭電車）。' },
+        { level: 1, type: 'mc', prompt: '故事理解：在維也納歌劇院裡，誰在空閒時間「寫音樂（writes music）」？', options: ['Beethoven', 'Mozart', 'Teddy'], answer: 'Mozart', explain: 'Mozart writes music（莫札特創作音樂），Beethoven 則是彈鋼琴。' },
+
+        // --- LEVEL 2: INTERMEDIATE (10 Questions) ---
+        { level: 2, type: 'sorter', prompt: '🪄 文法魔法桶：請將動詞依「第三人稱單數變化規則」分類！', buckets: ['字尾 + s', '字尾 + es', '去 y + ies'], items: [
+          { text: 'play', target: '字尾 + s' },
+          { text: 'go', target: '字尾 + es' },
+          { text: 'watch', target: '字尾 + es' },
+          { text: 'study', target: '去 y + ies' }
+        ], explain: 'play→plays (+s)；go→goes, watch→watches (+es)；study→studies (去y+ies)。' },
+        { level: 2, type: 'mc', prompt: '文法選擇：Beethoven ______ the piano in his free time.', options: ['play', 'plays', 'playing'], answer: 'plays', explain: 'Beethoven 是第三人稱單數，動詞 play 要加 s。' },
+        { level: 2, type: 'mc', prompt: '文法選擇：My sister ______ English every day.', options: ['study', 'studys', 'studies'], answer: 'studies', explain: 'study 字尾為「子音 + y」，三單變化需去 y 加 ies。' },
+        { level: 2, type: 'mc', prompt: '文法選擇：She ______ TV in her free time.', options: ['watch', 'watchs', 'watches'], answer: 'watches', explain: 'watch 字尾為 ch，三單變化需加 es。' },
+        { level: 2, type: 'mc', prompt: '代名詞與所有格：Tina is my friend. ______ rides a bike in ______ free time.', options: ['She / her', 'Her / she', 'He / his'], answer: 'She / her', explain: 'Tina 是女生，主詞用 She，所有格用 her。' },
+        { level: 2, type: 'builder', prompt: '🚂 句子重組火車：請點擊積木排成正確問句！', words: ['What', 'does', 'Mozart', 'do', 'in his free time?'], answer: 'What does Mozart do in his free time?', explain: '第三人稱單數疑問句：What + does + 主詞 + 原形動詞 do...?' },
+        { level: 2, type: 'builder', prompt: '🚂 句子重組火車：請點擊積木排成正確敘述句！', words: ['My brother', 'plays', 'basketball', 'in his free time.'], answer: 'My brother plays basketball in his free time.', explain: '主詞 My brother 為單數，動詞 play 須加 s。' },
+        { level: 2, type: 'mc', prompt: '問句助動詞選擇：What ______ your parents do on weekends?', options: ['do', 'does', 'is'], answer: 'do', explain: 'your parents（父母）是複數，助動詞要用 do。' },
+        { level: 2, type: 'mc', audio: 'Does Rocky listen to music in his free time? No, he does not. He plays baseball on weekends.', prompt: '🔊 聽力推理：請問 Rocky 週末做什麼活動？', options: ['Listen to music', 'Play baseball', 'Ride a bike'], answer: 'Play baseball', explain: '對話中提到 No, he does not. He plays baseball on weekends.' },
+        { level: 2, type: 'sorter', prompt: '📊 雙欄分類 T-Chart：請將活動分入「室內 Indoor」與「戶外 Outdoor」！', buckets: ['Indoor (室內)', 'Outdoor (戶外)'], items: [
+          { text: 'play the piano', target: 'Indoor (室內)' },
+          { text: 'surf the Internet', target: 'Indoor (室內)' },
+          { text: 'go jogging', target: 'Outdoor (戶外)' },
+          { text: 'ride a bike', target: 'Outdoor (戶外)' }
+        ], explain: '彈鋼琴與上網屬於室內活動；慢跑與騎單車屬於戶外活動。' },
+
+        // --- LEVEL 3: CHALLENGE (5 Questions) ---
+        { level: 3, type: 'mc', prompt: '📖 閱讀素養（p.50 Roy 案例）：Roy 每天花太多時間看電視和玩線上遊戲，媽媽很生氣。請問下列哪一項是給 Roy 的健康替代建議？', options: ['Watch more TV at night.', 'Walk the dog or play basketball.', 'Play online games with friends.'], answer: 'Walk the dog or play basketball.', explain: '課本 p.51 建議減少螢幕時間，改為遛狗（walk the dog）或打籃球（play basketball）。' },
+        { level: 3, type: 'mc', prompt: '📖 故事深度推理：Why does Abu turn into a TV at the end of the story?', options: ['Because Mozart wants to play baseball.', 'Because Beethoven does not know what TV is.', 'Because they are in a toy shop.'], answer: 'Because Beethoven does not know what TV is.', explain: '貝多芬是古代音樂家，問了 "What is TV?"，所以 Abu 變身成電視示範給他看！' },
+        { level: 3, type: 'mc', prompt: '💡 延伸文法應用（Learn More）：已知 fly a kite → flies a kite，請選出完全正確的句子：', options: ['He flys a kite in the park.', 'She flies a kite in her free time.', 'He dance in his free time.'], answer: 'She flies a kite in her free time.', explain: 'fly 去 y 加 ies 為 flies；dance 加 s 為 dances。' },
+        { level: 3, type: 'detective', prompt: '🕵️ 文法小偵探：下面句子有 1 個三單動詞寫錯了，請點擊錯字並修正！', tokens: ['My', 'friend', 'Sandy', 'like', 'music', 'very', 'much.'], errorIndex: 3, fixOptions: ['likes', 'liking', 'liked'], correctFix: 'likes', explain: '主詞 My friend Sandy 是第三人稱單數，動詞 like 必須改為 likes。' },
+        { level: 3, type: 'mc', prompt: '🏆 綜合克漏字挑戰：In Vienna, Abu and his friends ______ Mozart. Mozart ______ music, and Rocky ______ baseball.', options: ['visit / writes / plays', 'visits / write / play', 'visit / write / plays'], answer: 'visit / writes / plays', explain: 'Abu and his friends 為複數用 visit；Mozart 與 Rocky 為單數，動詞分別用 writes 與 plays。' }
+      ],
+
+      u4: [
+        // --- LEVEL 1: BASE (10 Questions) ---
+        { level: 1, type: 'mc', audio: 'shower', prompt: '🔊 點擊播放語音，選出你聽到的單字：', options: ['shout', 'shower', 'short'], answer: 'shower', explain: 'shower 是「淋浴」，ow 發 /aʊ/ 的音。' },
+        { level: 1, type: 'mc', audio: 'bounce', prompt: '🔊 點擊播放語音，選出你聽到的單字：', options: ['bounce', 'brown', 'blouse'], answer: 'bounce', explain: 'bounce 意為「彈跳」，ou 發 /aʊ/ 的音。' },
+        { level: 1, type: 'phonics_fill', audio: 'owl', icon: '🦉', wordBefore: '', wordAfter: 'l', hint: '貓頭鷹', choices: ['ou', 'ow', 'oi', 'oy'], answer: 'ow', explain: 'owl（貓頭鷹）由 ow 開頭拼寫。' },
+        { level: 1, type: 'phonics_fill', audio: 'cloud', icon: '☁️', wordBefore: 'cl', wordAfter: 'd', hint: '雲朵', choices: ['ou', 'ow', 'oi', 'oy'], answer: 'ou', explain: 'cloud（雲）使用 ou 拼寫。' },
+        { level: 1, type: 'mc', icon: '✍️', prompt: '看圖選出正確的日常作息片語：', options: ['do my homework', 'have lunch', 'go home'], answer: 'do my homework', explain: 'do my homework 是「寫我的功課」。' },
+        { level: 1, type: 'mc', icon: '🚿', prompt: '看圖選出正確的日常作息片語：', options: ['get up', 'take a shower', 'go to school'], answer: 'take a shower', explain: 'take a shower 是「淋浴洗澡」。' },
+        { level: 1, type: 'clock', prompt: '⏰ 互動時鐘撥撥樂：請設定小精靈 Joy 起床的時間 "eight o’clock" (8:00)！', targetHour: 8, targetMin: 0, explain: 'eight o’clock 就是整點 8:00。' },
+        { level: 1, type: 'clock', prompt: '⏰ 互動時鐘撥撥樂：請設定時間為 "six thirty" (6:30)！', targetHour: 6, targetMin: 30, explain: 'six thirty 是六點三十分（6:30）。' },
+        { level: 1, type: 'mc', prompt: '基本問答：A: What time do you go to bed?  B: __________', options: ['I go to bed at 9:30.', 'I ride a bike.', 'Yes, I do.'], answer: 'I go to bed at 9:30.', explain: '詢問 What time（幾點），回答要包含時間點 at 9:30。' },
+        { level: 1, type: 'mc', prompt: '故事理解：在北極圈聖誕老人村，聖誕老人幾點回家？', options: ['At 8:00', 'At 10:00', 'At 12:00'], answer: 'At 12:00', explain: '課文第 17 句：He goes home at twelve o’clock.' },
+
+        // --- LEVEL 2: INTERMEDIATE (10 Questions) ---
+        { level: 2, type: 'mc', prompt: 'a.m. 與 p.m. 判斷：Joe goes to school at 7:00 ______, and he has dinner at 7:00 ______.', options: ['p.m. / a.m.', 'a.m. / p.m.', 'a.m. / a.m.'], answer: 'a.m. / p.m.', explain: '早上七點上學是 7:00 a.m.，晚上七點吃晚餐是 7:00 p.m.。' },
+        { level: 2, type: 'mc', prompt: '不規則三單動詞：Leo ______ lunch at 11:30 at school.', options: ['have', 'haves', 'has'], answer: 'has', explain: 'have 的第三人稱單數是不規則變化 has。' },
+        { level: 2, type: 'mc', prompt: '三單作息動詞：Kim ______ a shower at 7:30 p.m.', options: ['take', 'takes', 'taking'], answer: 'takes', explain: 'Kim 為第三人稱單數，動詞 take 須加 s。' },
+        { level: 2, type: 'mc', prompt: '助動詞選擇：What time ______ Nick and Lily go home?', options: ['do', 'does', 'is'], answer: 'do', explain: 'Nick and Lily 是兩個人（複數），助動詞要用 do。' },
+        { level: 2, type: 'mc', prompt: '助動詞後接原形：What time does Sandy ______ to bed?', options: ['go', 'goes', 'going'], answer: 'go', explain: '前面已經有助動詞 does 了，後面的動詞必須還原成原形 go！' },
+        { level: 2, type: 'builder', prompt: '🚂 句子重組火車：請點擊積木排成正確問句！', words: ['What time', 'does', 'he', 'do', 'his homework?'], answer: 'What time does he do his homework?', explain: 'What time + does + he + 原形動詞 do his homework?' },
+        { level: 2, type: 'builder', prompt: '🚂 句子重組火車：請點擊積木排成正確敘述句！', words: ['She', 'goes home', 'at 4:30 p.m.'], answer: 'She goes home at 4:30 p.m.', explain: '主詞 She 為單數，go 變為 goes，時間前加 at。' },
+        { level: 2, type: 'builder', prompt: '📅 故事時間軸排排看：請依從早到晚的順序點擊排列 Joy 的一天！', words: ['1. get up (8:00 a.m.)', '2. wrap gifts (2:00 p.m.)', '3. have dinner (6:30 p.m.)', '4. go to bed (9:30 p.m.)'], answer: '1. get up (8:00 a.m.) 2. wrap gifts (2:00 p.m.) 3. have dinner (6:30 p.m.) 4. go to bed (9:30 p.m.)', explain: '正確順序：早上起床 → 下午包禮物 → 傍晚吃晚餐 → 晚上睡覺。' },
+        { level: 2, type: 'mc', audio: 'Kim goes home at four thirty.', prompt: '🔊 聽力測驗：請問 Kim 幾點回家？', options: ['4:00', '4:30', '5:30'], answer: '4:30', explain: '語音說的是 four thirty（4:30）。' },
+        { level: 2, type: 'sorter', prompt: '🌓 a.m. vs. p.m. 分類箱：請將 Joy 的活動分入上午或下午/晚上！', buckets: ['a.m. (上午)', 'p.m. (下午/晚上)'], items: [
+          { text: 'gets up (8:00)', target: 'a.m. (上午)' },
+          { text: 'makes a snowman (10:00)', target: 'a.m. (上午)' },
+          { text: 'wraps gifts (2:00)', target: 'p.m. (下午/晚上)' },
+          { text: 'goes to bed (9:30)', target: 'p.m. (下午/晚上)' }
+        ], explain: '12:00 p.m.（中午）之前為 a.m.，之後為 p.m.。' },
+
+        // --- LEVEL 3: CHALLENGE (5 Questions) ---
+        { level: 3, type: 'mc', prompt: '🌍 跨文化作息計算（芬蘭 Leo vs. 臺灣 Mina）：Leo 8:30 上學、3:30 放學；Mina 7:30 上學、4:30 放學。誰每天待在學校的時間比較長？相差幾小時？', options: ['Leo，多 1 小時', 'Mina，多 2 小時', '兩人一樣長'], answer: 'Mina，多 2 小時', explain: 'Leo 在校 7 小時（8:30~3:30），Mina 在校 9 小時（7:30~4:30），Mina 多了 2 小時！' },
+        { level: 3, type: 'mc', prompt: '🧠 時間軸狀態推理：Mina 4:30 p.m. 回家，5:30 p.m. 寫功課。請問在 5:15 p.m. 時，Mina 最可能在哪裡做什麼？', options: ['She is at school.', 'She is at home, getting ready for homework.', 'She is sleeping in bed.'], answer: 'She is at home, getting ready for homework.', explain: '5:15 p.m. 介於 4:30 回家與 5:30 寫功課之間，所以她已經在家準備寫功課了。' },
+        { level: 3, type: 'mc', prompt: '📖 閱讀細節推論（p.66 Joy）："I get up at eight and have breakfast in the yard. After breakfast, I usually make a snowman." 請問 Joy 吃完早餐後通常做什麼？', options: ['She goes to school.', 'She makes a snowman.', 'She wraps gifts.'], answer: 'She makes a snowman.', explain: 'After breakfast（早餐後）緊接著的動作是 make a snowman（堆雪人）。' },
+        { level: 3, type: 'detective', prompt: '🕵️ 文法小偵探：下面問句中有 1 個字違反了「助動詞後接原形」規則，請點擊錯字並修正！', tokens: ['What', 'time', 'does', 'Lily', 'goes', 'home?'], errorIndex: 4, fixOptions: ['go', 'going', 'went'], correctFix: 'go', explain: '前面已經有助動詞 does，後方的動詞 goes 必須還原為原形 go。' },
+        { level: 3, type: 'mc', prompt: '🏆 綜合克漏字挑戰：Mina is from Taiwan. She ______ up at 6:30 a.m. She ______ lunch at 12:00 p.m., and she ______ her homework at 5:30 p.m.', options: ['gets / has / does', 'get / have / do', 'gets / have / does'], answer: 'gets / has / does', explain: '主詞 She 為第三人稱單數，三個動詞都要用三單形式：gets、has、does。' }
+      ],
+
+      r2: [
+        // --- LEVEL 1: BASE (10 Questions) ---
+        { level: 1, type: 'mc', audio: 'cowboy', prompt: '🔊 點擊播放語音，選出同時包含 ow 與 oy 的單字：', options: ['cowboy', 'cloud', 'soybean'], answer: 'cowboy', explain: 'cowboy（牛仔）前半部是 ow，後半部是 oy！' },
+        { level: 1, type: 'mc', audio: 'oyster', prompt: '🔊 點擊播放語音，選出你聽到的單字：', options: ['tower', 'oyster', 'mouse'], answer: 'oyster', explain: 'oyster 意為「牡蠣」，由 oi 的兄弟 oy 開頭。' },
+        { level: 1, type: 'phonics_fill', audio: 'flower', icon: '🌻', wordBefore: 'fl', wordAfter: 'er', hint: '花朵', choices: ['ou', 'ow', 'oi', 'oy'], answer: 'ow', explain: 'flower（花朵）使用 ow 拼寫。' },
+        { level: 1, type: 'phonics_fill', audio: 'mouse', icon: '🐭', wordBefore: 'm', wordAfter: 'se', hint: '老鼠', choices: ['ou', 'ow', 'oi', 'oy'], answer: 'ou', explain: 'mouse（老鼠）使用 ou 拼寫。' },
+        { level: 1, type: 'mc', icon: '🌯', prompt: '看圖選出臺灣經典早餐的英文：', options: ['noodles and soup', 'an egg pancake and soy milk', 'congee and salad'], answer: 'an egg pancake and soy milk', explain: 'an egg pancake 是蛋餅，soy milk 是豆漿。' },
+        { level: 1, type: 'mc', icon: '🍳', prompt: '看圖選出 Adam 的週末早餐：', options: ['a rice ball and juice', 'a fried egg on toast and milk', 'pizza and water'], answer: 'a fried egg on toast and milk', explain: 'fried egg on toast 是「煎蛋吐司」。' },
+        { level: 1, type: 'mc', prompt: '介系詞選擇：______ the afternoon, I usually ride a bike with my sister.', options: ['In', 'On', 'At'], answer: 'In', explain: '在早上/下午/晚上要用介系詞 In（In the afternoon）。' },
+        { level: 1, type: 'mc', prompt: '時間與動詞：At 11:00 p.m., Adam ______ to bed.', options: ['go', 'goes', 'going'], answer: 'goes', explain: 'Adam 是第三人稱單數，動詞 go 要加 es 變成 goes。' },
+        { level: 1, type: 'mc', prompt: '漫畫理解：在 Review 2 漫畫中，外星人 Milo 在空閒時間喜歡做什麼運動？', options: ['He goes swimming.', 'He plays baseball.', 'He goes jogging.'], answer: 'He goes swimming.', explain: '漫畫第 8 格：Well... I go swimming in my free time.' },
+        { level: 1, type: 'mc', prompt: '漫畫理解：漫畫最後降落的太空船是誰的？', options: ['Iron Boy’s', 'Little Witch’s', 'Milo’s parents’'], answer: 'Milo’s parents’', explain: 'Milo 說："It’s my parents’ spaceship."（是我爸媽的太空船）。' },
+
+        // --- LEVEL 2: INTERMEDIATE (10 Questions) ---
+        { level: 2, type: 'sorter', prompt: '🔤 Phonics 總複習分類箱：請將單字依母音拼法分類！', buckets: ['oi / oy 家族', 'ou / ow 家族'], items: [
+          { text: 'coin', target: 'oi / oy 家族' },
+          { text: 'toy', target: 'oi / oy 家族' },
+          { text: 'cloud', target: 'ou / ow 家族' },
+          { text: 'brown', target: 'ou / ow 家族' }
+        ], explain: 'coin, toy 發 /ɔɪ/；cloud, brown 發 /aʊ/。' },
+        { level: 2, type: 'mc', prompt: '所有格句型：A: Whose spaceship is that?  B: It’s my ______ spaceship.（爸媽共有的）', options: ['parent’s', 'parents’', 'parents'], answer: 'parents’', explain: 'parents（雙親）是複數且字尾已有 s，所有格直接在 s 後加一撇（parents’）。' },
+        { level: 2, type: 'sorter', prompt: '🕒 三時段作息分類：請將 Adam 的週末活動放入正確時段！', buckets: ['in the morning', 'in the afternoon', 'at night'], items: [
+          { text: 'gets up at 9:30 a.m.', target: 'in the morning' },
+          { text: 'plays basketball at 3:30 p.m.', target: 'in the afternoon' },
+          { text: 'goes to bed at 11:00 p.m.', target: 'at night' }
+        ], explain: '上午 9:30 在早上，下午 3:30 在下午，晚上 11:00 在夜間。' },
+        { level: 2, type: 'builder', prompt: '🚂 句子重組火車：請點擊積木排成正確句子！', words: ['In the afternoon,', 'Adam', 'plays basketball', 'with his sister.'], answer: 'In the afternoon, Adam plays basketball with his sister.', explain: '時段放句首加逗號，主詞 Adam 配三單動詞 plays。' },
+        { level: 2, type: 'builder', prompt: '🚂 句子重組火車：請重組外星人 Milo 的作息句！', words: ['Milo', 'gets up', 'at 2 p.m.', 'and goes to school', 'at 3 p.m.'], answer: 'Milo gets up at 2 p.m. and goes to school at 3 p.m.', explain: '兩個動作 gets up 與 goes to school 都要配合主詞 Milo 加 s/es。' },
+        { level: 2, type: 'mc', audio: 'I get up at 2 p.m. and go to school at 3 p.m. your time.', prompt: '🔊 聽力時差推理：在地球時間下午 2 點半時，Milo 正在做什麼？', options: ['He is sleeping.', 'He is getting ready for school.', 'He is going home.'], answer: 'He is getting ready for school.', explain: '他 2 點起床、3 點上學，所以 2 點半正在準備去上學！' },
+        { level: 2, type: 'mc', audio: 'After breakfast, Adam plays with his dog.', prompt: '🔊 聽力理解：請問 Adam 吃完早餐後做什麼？', options: ['🐕 跟小狗玩 (plays with his dog)', '🚴 騎腳踏車 (rides a bike)', '📺 看電視 (watches TV)'], answer: '🐕 跟小狗玩 (plays with his dog)', explain: '語音說的是 plays with his dog。' },
+        { level: 2, type: 'mc', prompt: '漫畫細節：Milo 在空閒時間除了游泳之外，還學習哪兩種語言？', options: ['English and Chinese', 'English and Japanese', 'Chinese and French'], answer: 'English and Chinese', explain: '漫畫第 8 格：I also study English and Chinese.' },
+        { level: 2, type: 'mc', prompt: '飲食與三餐：依據 p.68 短文，Adam 午餐喜歡吃什麼？', options: ['A fried egg on toast and milk', 'Noodles and soup', 'Dumplings and soy milk'], answer: 'Noodles and soup', explain: '短文提到：I like noodles and soup for lunch.' },
+        { level: 2, type: 'mc', prompt: '短文動詞選擇：On weekends, Adam ______ up at 9:30. In the afternoon, he ______ a bike.', options: ['get / ride', 'gets / rides', 'gets / ride'], answer: 'gets / rides', explain: '主詞 Adam 與 he 皆為第三人稱單數，動詞須用 gets 與 rides。' },
+
+        // --- LEVEL 3: CHALLENGE (5 Questions) ---
+        { level: 3, type: 'sorter', prompt: '🗺️ 心智圖資訊統整（p.68 Adam）：請將時間與活動配對到正確的樹狀分支！', buckets: ['9:30 a.m.', '3:30 p.m.', '11:00 p.m.'], items: [
+          { text: 'gets up', target: '9:30 a.m.' },
+          { text: 'rides a bike or plays basketball', target: '3:30 p.m.' },
+          { text: 'goes to bed', target: '11:00 p.m.' }
+        ], explain: '根據 Adam 的週末時間軸：9:30 a.m. 起床，3:30 p.m. 騎車或打籃球，11:00 p.m. 睡覺。' },
+        { level: 3, type: 'mc', prompt: '📖 漫畫因果推理：Why does Milo say "Uh-oh!" at the end of the story?', options: ['Because he is hungry.', 'Because his parents are coming back and he didn’t go to school.', 'Because he doesn’t like swimming.'], answer: 'Because his parents are coming back and he didn’t go to school.', explain: '因為爸媽開飛碟回來了，而他還在跟朋友聊天沒去上學！' },
+        { level: 3, type: 'mc', prompt: '🧠 跨單元時間推理：Adam 週末 9:30 a.m. 起床，10:00 a.m. 吃早餐。請問在星期六上午 9:45，Adam 最可能正在做什麼？', options: ['He is having lunch.', 'He is getting ready for breakfast.', 'He is playing basketball.'], answer: 'He is getting ready for breakfast.', explain: '9:45 介於 9:30 起床與 10:00 吃早餐之間。' },
+        { level: 3, type: 'detective', prompt: '🕵️ 綜合文法偵探：找出下面自我介紹草稿中的時間介系詞錯誤並修正！', tokens: ['Hi,', 'I', 'get', 'up', 'in', '8:00', 'a.m.', 'on', 'weekends.'], errorIndex: 4, fixOptions: ['at', 'on', 'to'], correctFix: 'at', explain: '明確的幾點幾分（8:00 a.m.）前面必須使用介系詞 at，不能用 in。' },
+        { level: 3, type: 'mc', prompt: '🏆 畢業自主造句任務（p.69 Your Turn）：請選出符合生活邏輯且文法完全正確的週末計畫句：', options: ['I get up at 7:30 a.m. and have an egg pancake for breakfast.', 'I gets up in 7:30 a.m. and have go swimming for breakfast.', 'In the afternoon, my sister ride a bike with me.'], answer: 'I get up at 7:30 a.m. and have an egg pancake for breakfast.', explain: '第一人稱 I 搭配原形動詞 get / have，時間點用 at 7:30 a.m.，食物名詞用 an egg pancake，完全正確！' }
+      ]
+    };
+
+    /* ==========================================================================
+       5. APPLICATION STATE & RENDERING LOGIC
+       ========================================================================== */
+    let currentUnit = 'u3';
+    let currentStage = 'story';
+    let quizState = {
+      u3: { currentIdx: 0, solved: new Set(), score: 0 },
+      u4: { currentIdx: 0, solved: new Set(), score: 0 },
+      r2: { currentIdx: 0, solved: new Set(), score: 0 }
+    };
+
+    // Temporary state for interactive question widgets
+    let builderSelected = [];
+    let sorterAssignments = {};
+    let clockHour = 12;
+    let clockMin = 0;
+
+    function switchUnit(unitId) {
+      stopAutoPlay();
+      AudioFX.click();
+      currentUnit = unitId;
+
+      // Update Tab Styling
+      ['u3', 'u4', 'r2'].forEach(u => {
+        const btn = document.getElementById(`btn-unit-${u}`);
+        if (u === unitId) {
+          btn.className = 'unit-tab flex-1 md:flex-none px-4 py-2 rounded-xl font-bold text-sm transition-all bg-white text-indigo-700 shadow';
+        } else {
+          btn.className = 'unit-tab flex-1 md:flex-none px-4 py-2 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/20';
+        }
+      });
+
+      renderAllStages();
+    }
+
+    function switchStage(stageId) {
+      stopAutoPlay();
+      AudioFX.click();
+      currentStage = stageId;
+
+      ['story', 'keypoints', 'quiz'].forEach(s => {
+        const sec = document.getElementById(`section-${s}`);
+        const tab = document.getElementById(`tab-${s}`);
+        if (s === stageId) {
+          sec.classList.remove('hidden');
+          tab.className = 'stage-btn px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 bg-amber-100 text-amber-800 border-2 border-amber-400 shadow-sm';
+        } else {
+          sec.classList.add('hidden');
+          tab.className = 'stage-btn px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200';
+        }
+      });
+
+      if (stageId === 'quiz') {
+        renderQuiz();
+      }
+    }
+
+    function renderAllStages() {
+      renderStory();
+      renderKeyPoints();
+      renderQuiz();
+    }
+
+    /* --------------------------------------------------------------------------
+       RENDER STAGE 1: STORY ANIMATION & VOICEOVER
+       -------------------------------------------------------------------------- */
+    function renderStory() {
+      const data = CURRICULUM[currentUnit];
+      const container = document.getElementById('section-story');
+
+      let dialogueHTML = data.dialogues.map((d, i) => `
+        <div id="dlg-card-${i}" onclick="playSingleDialogue(${i})"
+             class="dialogue-card cursor-pointer bg-white p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-400 transition-all flex items-start gap-3 shadow-sm">
+          <div class="w-11 h-11 rounded-full bg-blue-100 flex items-center justify-center text-2xl shrink-0">
+            ${d.avatar}
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs uppercase tracking-wider text-blue-600">${d.speaker}</span>
+              <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">🔊 點擊聽發音</span>
+            </div>
+            <p class="font-bold text-slate-800 text-base md:text-lg mt-1">${d.en}</p>
+            <p class="text-slate-500 text-sm mt-0.5">${d.zh}</p>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border border-slate-200">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-fun text-2xl font-bold text-slate-800">${data.title}</h2>
+              <p class="text-sm text-slate-500">${data.subtitle}</p>
+            </div>
+            <button id="btn-autoplay-story" onclick="toggleAutoPlayStory()"
+                    class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              ▶️ 自動播放動畫與口白
+            </button>
+          </div>
+
+          <!-- Animated SVG Stage -->
+          <div class="mb-5">
+            ${data.svgScene}
+          </div>
+
+          <!-- Dialogue Script Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+            ${dialogueHTML}
+          </div>
+
+          <!-- Post-Animation English Summary Voiceover Box -->
+          <div class="bg-gradient-to-r from-amber-50 to-yellow-100 border-2 border-amber-300 rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <h3 class="font-fun text-lg font-bold text-amber-900">${data.summaryTitle}</h3>
+              <button onclick="playSummaryVoiceover()"
+                      class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition flex items-center gap-1.5 self-start">
+                🔊 聆聽英語總結口白
+              </button>
+            </div>
+            <p id="summary-en-text" class="text-slate-800 font-semibold text-base leading-relaxed bg-white/80 p-3.5 rounded-xl border border-amber-200">
+              ${data.summaryEn}
+            </p>
+            <p class="text-slate-600 text-sm mt-2 px-1">
+              ${data.summaryZh}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function playSingleDialogue(idx) {
+      stopAutoPlay();
+      const d = CURRICULUM[currentUnit].dialogues[idx];
+      const card = document.getElementById(`dlg-card-${idx}`);
+      card.classList.add('speaking-highlight');
+      speakText(d.en, d.pitch, () => {
+        card.classList.remove('speaking-highlight');
+      });
+    }
+
+    function toggleAutoPlayStory() {
+      if (isAutoPlaying) {
+        stopAutoPlay();
+        return;
+      }
+      isAutoPlaying = true;
+      const btn = document.getElementById('btn-autoplay-story');
+      btn.innerHTML = '⏹️ 停止播放';
+      btn.classList.replace('bg-emerald-600', 'bg-rose-600');
+
+      const dialogues = CURRICULUM[currentUnit].dialogues;
+      let idx = 0;
+
+      function playNext() {
+        if (!isAutoPlaying) return;
+        document.querySelectorAll('.dialogue-card').forEach(el => el.classList.remove('speaking-highlight'));
+        if (idx >= dialogues.length) {
+          // After dialogues finish, automatically play the post-animation English summary!
+          showToast('故事對話結束，接著播放英語總結口白！', '🎙️');
+          playSummaryVoiceover(() => {
+            stopAutoPlay();
+            showToast('本課動畫與口白學習完成！可前往「重點提示寶典」', '🎉');
+          });
+          return;
+        }
+        const card = document.getElementById(`dlg-card-${idx}`);
+        if (card) {
+          card.classList.add('speaking-highlight');
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        speakText(dialogues[idx].en, dialogues[idx].pitch, () => {
+          idx++;
+          autoPlayTimer = setTimeout(playNext, 450);
+        });
+      }
+      playNext();
+    }
+
+    function playSummaryVoiceover(onDone = null) {
+      const box = document.getElementById('summary-en-text');
+      if (box) box.classList.add('speaking-highlight');
+      speakText(CURRICULUM[currentUnit].summaryEn, 1.05, () => {
+        if (box) box.classList.remove('speaking-highlight');
+        if (onDone) onDone();
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       RENDER STAGE 2: KEY POINTS, VOCABULARY & INTERACTIVE GRAMMAR
+       -------------------------------------------------------------------------- */
+    function renderKeyPoints() {
+      const data = CURRICULUM[currentUnit];
+      const container = document.getElementById('section-keypoints');
+
+      const vocabCards = data.vocab.map(v => `
+        <button onclick="speakText('${v.en}', 1.05); AudioFX.click();"
+                class="bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 text-center transition transform hover:-translate-y-1 shadow-sm flex flex-col items-center gap-1.5">
+          <span class="text-3xl">${v.icon}</span>
+          <span class="font-bold text-slate-800 text-sm md:text-base">${v.en}</span>
+          <span class="text-xs text-slate-500">${v.zh}</span>
+          <span class="text-[11px] text-blue-600 font-semibold mt-1">🔊 點擊發音</span>
+        </button>
+      `).join('');
+
+      const phonicsCards = data.phonics.map(p => `
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+          <div class="font-fun text-lg font-bold text-purple-800 mb-2">🔤 自然發音：${p.group}</div>
+          <div class="flex flex-wrap gap-2">
+            ${p.words.map(w => {
+              const cleanWord = w.split(' ')[0];
+              return `<button onclick="speakText('${cleanWord}', 1.0)" class="px-3 py-1.5 bg-white hover:bg-purple-600 hover:text-white text-purple-900 font-bold text-sm rounded-xl border border-purple-200 shadow-sm transition">
+                🔊 ${w}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const grammarRules = data.grammarTip.rules.map(r => `
+        <div class="bg-white p-3.5 rounded-xl border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-bold text-emerald-800 text-sm bg-emerald-100 px-3 py-1 rounded-lg self-start">${r.rule}</span>
+          <span class="font-mono text-sm font-semibold text-slate-700">${r.ex}</span>
+          <button onclick="speakText('${r.ex.replace(/→/g, ', ')}', 1.0)" class="text-xs text-emerald-700 hover:underline font-bold self-end sm:self-center">🔊 聽例句</button>
+        </div>
+      `).join('');
+
+      // Interactive Subject-Verb Transformer Widget
+      const transformerHTML = `
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 mt-4">
+          <h4 class="font-fun text-lg font-bold text-sky-900 mb-2">🎰 互動文法變身器：切換主詞看動詞變化！</h4>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button onclick="updateTransformer('I')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">I (我)</button>
+            <button onclick="updateTransformer('You')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">You (你)</button>
+            <button onclick="updateTransformer('He')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-sm">He (他 - 三單)</button>
+            <button onclick="updateTransformer('She')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-sm">She (她 - 三單)</button>
+            <button onclick="updateTransformer('They')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">They (他們)</button>
+          </div>
+          <div id="transformer-output" class="bg-white p-4 rounded-xl border-2 border-sky-300 font-bold text-lg text-slate-800 flex items-center justify-between">
+            <span>I <span class="text-blue-600 underline">go</span> to school at 7:30 and <span class="text-blue-600 underline">watch</span> TV in my free time.</span>
+            <button onclick="speakText('I go to school at 7:30 and watch TV in my free time.')" class="px-3 py-1.5 bg-amber-400 text-slate-900 rounded-xl text-sm">🔊 朗讀</button>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border border-slate-200 space-y-6">
+          <div>
+            <h2 class="font-fun text-2xl font-bold text-slate-800 mb-1">💡 ${data.title} — 重點提示寶典</h2>
+            <p class="text-sm text-slate-500">點擊任何單字卡或例句，立即聆聽美式英語標準發音！</p>
+          </div>
+
+          <!-- Vocabulary Grid -->
+          <div>
+            <h3 class="font-fun text-lg font-bold text-indigo-800 mb-3">📌 核心字彙與片語卡 (點擊發音)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${vocabCards}
+            </div>
+          </div>
+
+          <!-- Grammar Focus -->
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5">
+            <h3 class="font-fun text-lg font-bold text-emerald-900 mb-1">📘 ${data.grammarTip.title}</h3>
+            <p class="text-sm text-emerald-800 mb-3">${data.grammarTip.desc}</p>
+            <div class="space-y-2">
+              ${grammarRules}
+            </div>
+            ${transformerHTML}
+          </div>
+
+          <!-- Phonics Section -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${phonicsCards}
+          </div>
+
+          <div class="text-center pt-2">
+            <button onclick="switchStage('quiz')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg transition">
+              準備好了！前往 25 題分級測驗 🏆
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTransformer(subj) {
+      AudioFX.click();
+      const is3rd = (subj === 'He' || subj === 'She');
+      const v1 = is3rd ? '<span class="text-rose-600 underline">goes</span>' : '<span class="text-blue-600 underline">go</span>';
+      const v2 = is3rd ? '<span class="text-rose-600 underline">watches</span>' : '<span class="text-blue-600 underline">watch</span>';
+      const poss = subj === 'I' ? 'my' : subj === 'You' ? 'your' : subj === 'He' ? 'his' : subj === 'She' ? 'her' : 'their';
+      const plain = `${subj} ${is3rd ? 'goes' : 'go'} to school at 7:30 and ${is3rd ? 'watches' : 'watch'} TV in ${poss} free time.`;
+
+      document.getElementById('transformer-output').innerHTML = `
+        <span>${subj} ${v1} to school at 7:30 and ${v2} TV in ${poss} free time.</span>
+        <button onclick="speakText('${plain}')" class="px-3 py-1.5 bg-amber-400 text-slate-900 rounded-xl text-sm shrink-0 ml-2">🔊 朗讀</button>
+      `;
+      speakText(plain);
+    }
+
+    /* --------------------------------------------------------------------------
+       RENDER STAGE 3: 25-QUESTION TIERED QUIZ ARENA
+       -------------------------------------------------------------------------- */
+    function renderQuiz() {
+      const state = quizState[currentUnit];
+      const questions = QUIZ_BANK[currentUnit];
+      const q = questions[state.currentIdx];
+      const container = document.getElementById('section-quiz');
+
+      // Reset temporary widget state for current question
+      builderSelected = [];
+      sorterAssignments = {};
+      clockHour = 12;
+      clockMin = 0;
+
+      const levelBadge = q.level === 1
+        ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">🥉 Level 1 基礎題 (第 1–10 題)</span>'
+        : q.level === 2
+        ? '<span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs">🥈 Level 2 中等題 (第 11–20 題)</span>'
+        : '<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">🥇 Level 3 進階挑戰題 (第 21–25 題)</span>';
+
+      // Quick Question Jump Navigator (1 to 25)
+      const navPills = questions.map((_, idx) => {
+        const isCurrent = idx === state.currentIdx;
+        const isDone = state.solved.has(idx);
+        let cls = 'w-8 h-8 rounded-lg font-bold text-xs transition flex items-center justify-center ';
+        if (isCurrent) cls += 'bg-indigo-600 text-white ring-2 ring-indigo-300';
+        else if (isDone) cls += 'bg-emerald-500 text-white';
+        else cls += 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+        return `<button onclick="jumpToQuestion(${idx})" class="${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      // Build Question Interactive Body
+      let interactiveBody = '';
+
+      if (q.type === 'mc') {
+        interactiveBody = `
+          ${q.audio ? `<button onclick="speakText('${q.audio.replace(/'/g, "\\'")}')" class="mb-4 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow flex items-center gap-2">🔊 播放題目英語語音</button>` : ''}
+          ${q.icon ? `<div class="text-6xl mb-4 bg-slate-50 w-24 h-24 rounded-2xl flex items-center justify-center border border-slate-200">${q.icon}</div>` : ''}
+          <div class="grid grid-cols-1 gap-3">
+            ${q.options.map((opt, i) => `
+              <button onclick="checkMCAnswer('${opt.replace(/'/g, "\\'")}')"
+                      class="w-full text-left px-5 py-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 font-bold text-slate-800 transition flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-fun">${String.fromCharCode(65 + i)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.type === 'phonics_fill') {
+        interactiveBody = `
+          <div class="flex flex-wrap items-center gap-4 mb-5">
+            <div class="text-5xl bg-amber-50 p-4 rounded-2xl border border-amber-200">${q.icon}</div>
+            <div>
+              <button onclick="speakText('${q.audio}')" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm mb-2">🔊 聽單字發音 (${q.hint})</button>
+              <div class="font-fun text-3xl font-bold tracking-wider text-slate-800">
+                ${q.wordBefore}<span id="phonics-blank" class="inline-block px-3 py-0.5 mx-1 border-b-4 border-indigo-500 text-indigo-600">__</span>${q.wordAfter}
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 mb-2 font-bold">請點選正確的母音組合：</p>
+          <div class="flex gap-3">
+            ${q.choices.map(ch => `
+              <button onclick="checkPhonicsFill('${ch}')" class="px-6 py-3 rounded-2xl bg-indigo-100 hover:bg-indigo-600 hover:text-white text-indigo-900 font-fun text-xl font-bold transition shadow-sm">
+                ${ch}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.type === 'clock') {
+        interactiveBody = `
+          <div class="flex flex-col sm:flex-row items-center gap-6 my-4">
+            <!-- SVG Analog Clock -->
+            <div class="relative w-48 h-48">
+              <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow">
+                <circle cx="100" cy="100" r="92" fill="#ffffff" stroke="#3b82f6" stroke-width="8"/>
+                ${[12,1,2,3,4,5,6,7,8,9,10,11].map((num, idx) => {
+                  const angle = (idx * 30 - 90) * Math.PI / 180;
+                  const x = 100 + 72 * Math.cos(angle);
+                  const y = 105 + 72 * Math.sin(angle);
+                  return `<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${num}</text>`;
+                }).join('')}
+                <line id="clock-hour-hand" x1="100" y1="100" x2="100" y2="52" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+                <line id="clock-min-hand" x1="100" y1="100" x2="100" y2="30" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="6" fill="#3b82f6"/>
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <div class="font-fun text-2xl font-bold text-indigo-700 bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-200 text-center">
+                目前設定：<span id="digital-clock-display">12:00</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="adjustClock(1, 0)" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-sm">+1 小時 (時針)</button>
+                <button onclick="adjustClock(0, 30)" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-sm">+30 分鐘 (分針)</button>
+              </div>
+              <button onclick="checkClockAnswer()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow">
+                ✅ 確認時間送出
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'builder') {
+        const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+        interactiveBody = `
+          <div class="space-y-4">
+            <div id="builder-track" class="min-h-[64px] p-3 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2 items-center">
+              <span class="text-xs text-indigo-400 font-bold">點擊下方單字積木放入火車軌道...</span>
+            </div>
+            <div id="builder-pool" class="flex flex-wrap gap-2">
+              ${shuffled.map((w, idx) => `
+                <button id="bword-${idx}" onclick="pickBuilderWord('${w.replace(/'/g, "\\'")}', ${idx})"
+                        class="px-4 py-2.5 rounded-xl bg-white border-2 border-slate-300 hover:border-indigo-500 font-bold text-slate-800 shadow-sm transition">
+                  ${w}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button onclick="renderQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">🔄 重新排列</button>
+              <button onclick="checkBuilderAnswer()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">✅ 送出句子檢查</button>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'sorter') {
+        interactiveBody = `
+          <div class="space-y-4">
+            <p class="text-xs text-slate-500 font-bold">操作說明：請為每張詞卡點選它所屬的正確分類框！</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.items.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between gap-2">
+                  <span class="font-bold text-slate-800 text-base">🏷️ ${item.text}</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${q.buckets.map(b => `
+                      <button onclick="selectSorterOption(${idx}, '${b}', this)"
+                              class="sorter-btn-${idx} px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white hover:bg-indigo-50 transition">
+                        ${b}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="checkSorterAnswer()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+              ✅ 檢查分類結果
+            </button>
+          </div>
+        `;
+      } else if (q.type === 'detective') {
+        interactiveBody = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 flex flex-wrap gap-2">
+              ${q.tokens.map((tok, idx) => `
+                <button onclick="pickDetectiveToken(${idx})" id="det-tok-${idx}"
+                        class="px-3.5 py-2 rounded-xl bg-white border-2 border-slate-300 hover:border-rose-500 font-bold text-lg text-slate-800 transition">
+                  ${tok}
+                </button>
+              `).join('')}
+            </div>
+            <div id="detective-fix-panel" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-200">
+              <p class="font-bold text-rose-800 text-sm mb-2">🔍 你抓到錯字了！請選出正確的替換字：</p>
+              <div class="flex gap-2">
+                ${q.fixOptions.map(fix => `
+                  <button onclick="checkDetectiveFix('${fix}')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+                    改為 ${fix}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border border-slate-200 space-y-5">
+          <!-- Top Progress & Level Jump -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="font-fun text-2xl font-bold text-slate-800">🏆 ${CURRICULUM[currentUnit].title} — 25 題闖關賽</h2>
+              <p class="text-sm text-slate-500">本單元已答對：<span class="font-bold text-emerald-600">${state.solved.size}</span> / 25 題</p>
+            </div>
+            <div class="flex flex-wrap gap-1 max-w-md">
+              ${navPills}
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              ${levelBadge}
+              <span class="font-fun font-bold text-slate-400 text-sm">第 ${state.currentIdx + 1} / 25 題</span>
+            </div>
+
+            <h3 class="font-bold text-lg md:text-xl text-slate-800 mb-4 leading-snug">
+              ${q.prompt}
+            </h3>
+
+            ${interactiveBody}
+
+            <!-- Feedback Banner -->
+            <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl border-2 font-bold text-sm"></div>
+          </div>
+
+          <!-- Next / Prev Controls -->
+          <div class="flex items-center justify-between pt-2">
+            <button onclick="jumpToQuestion(${Math.max(0, state.currentIdx - 1)})"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm"
+                    ${state.currentIdx === 0 ? 'disabled opacity-40' : ''}>
+              ⬅️ 上一題
+            </button>
+            <button onclick="nextQuestion()"
+                    class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
+              ${state.currentIdx === 24 ? '🎉 完成本單元測驗！' : '下一題 ➡️'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToQuestion(idx) {
+      AudioFX.click();
+      quizState[currentUnit].currentIdx = idx;
+      renderQuiz();
+    }
+
+    function nextQuestion() {
+      const state = quizState[currentUnit];
+      if (state.currentIdx < 24) {
+        state.currentIdx++;
+        AudioFX.click();
+        renderQuiz();
+      } else {
+        AudioFX.fanfare();
+        showToast(`恭喜完成本單元全部 25 題挑戰！共獲得 ${state.solved.size} 顆星星！`, '🏆');
+      }
+    }
+
+    function handleQuizResult(isCorrect, explanation) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      const state = quizState[currentUnit];
+
+      if (isCorrect) {
+        AudioFX.correct();
+        fb.className = 'mt-5 p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 font-bold text-sm animate-pop';
+        fb.innerHTML = `🎉 太棒了！答對囉！<br><span class="font-normal text-emerald-800 mt-1 block">💡 解析：${explanation}</span>`;
+        if (!state.solved.has(state.currentIdx)) {
+          state.solved.add(state.currentIdx);
+          updateTotalStars();
+        }
+      } else {
+        AudioFX.wrong();
+        fb.className = 'mt-5 p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-900 font-bold text-sm animate-pop';
+        fb.innerHTML = `💪 再試一次喔！<br><span class="font-normal text-rose-800 mt-1 block">💡 小提示：${explanation}</span>`;
+      }
+    }
+
+    function updateTotalStars() {
+      const total = quizState.u3.solved.size + quizState.u4.solved.size + quizState.r2.solved.size;
+      document.getElementById('total-stars').textContent = total;
+    }
+
+    /* --- Interactive Question Handlers --- */
+    function checkMCAnswer(selected) {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      handleQuizResult(selected === q.answer, q.explain);
+    }
+
+    function checkPhonicsFill(choice) {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      document.getElementById('phonics-blank').textContent = choice;
+      handleQuizResult(choice === q.answer, q.explain);
+    }
+
+    function adjustClock(addH, addM) {
+      AudioFX.click();
+      clockMin = (clockMin + addM) % 60;
+      clockHour = ((clockHour - 1 + addH) % 12) + 1;
+
+      const minStr = clockMin === 0 ? '00' : '30';
+      document.getElementById('digital-clock-display').textContent = `${clockHour}:${minStr}`;
+
+      const hourAngle = ((clockHour % 12) * 30 + (clockMin / 60) * 30 - 90) * Math.PI / 180;
+      const minAngle = (clockMin * 6 - 90) * Math.PI / 180;
+
+      document.getElementById('clock-hour-hand').setAttribute('x2', 100 + 48 * Math.cos(hourAngle));
+      document.getElementById('clock-hour-hand').setAttribute('y2', 100 + 48 * Math.sin(hourAngle));
+      document.getElementById('clock-min-hand').setAttribute('x2', 100 + 70 * Math.cos(minAngle));
+      document.getElementById('clock-min-hand').setAttribute('y2', 100 + 70 * Math.sin(minAngle));
+    }
+
+    function checkClockAnswer() {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      const isOk = (clockHour === q.targetHour && clockMin === q.targetMin);
+      handleQuizResult(isOk, q.explain);
+    }
+
+    function pickBuilderWord(word, btnIdx) {
+      AudioFX.click();
+      const btn = document.getElementById(`bword-${btnIdx}`);
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.classList.add('opacity-40');
+      builderSelected.push(word);
+
+      const track = document.getElementById('builder-track');
+      track.innerHTML = builderSelected.map(w =>
+        `<span class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow">${w}</span>`
+      ).join('');
+    }
+
+    function checkBuilderAnswer() {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      const userSentence = builderSelected.join(' ');
+      handleQuizResult(userSentence === q.answer, q.explain);
+    }
+
+    function selectSorterOption(itemIdx, bucketName, btnEl) {
+      AudioFX.click();
+      sorterAssignments[itemIdx] = bucketName;
+      document.querySelectorAll(`.sorter-btn-${itemIdx}`).forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+        b.classList.add('bg-white');
+      });
+      btnEl.classList.remove('bg-white');
+      btnEl.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+    }
+
+    function checkSorterAnswer() {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      if (Object.keys(sorterAssignments).length < q.items.length) {
+        showToast('請先幫每一張詞卡都選好分類喔！', '⚠️');
+        return;
+      }
+      const allCorrect = q.items.every((item, idx) => sorterAssignments[idx] === item.target);
+      handleQuizResult(allCorrect, q.explain);
+    }
+
+    function pickDetectiveToken(idx) {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      AudioFX.click();
+      if (idx === q.errorIndex) {
+        document.getElementById(`det-tok-${idx}`).classList.add('bg-rose-200', 'border-rose-500');
+        document.getElementById('detective-fix-panel').classList.remove('hidden');
+      } else {
+        AudioFX.wrong();
+        showToast('這個字文法沒有錯喔，再找找看哪個字怪怪的！', '🔍');
+      }
+    }
+
+    function checkDetectiveFix(fixWord) {
+      const q = QUIZ_BANK[currentUnit][quizState[currentUnit].currentIdx];
+      handleQuizResult(fixWord === q.correctFix, q.explain);
+    }
+
+    /* ==========================================================================
+       6. INITIALIZATION ON WINDOW LOAD
+       ========================================================================== */
+    window.onload = function () {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+      renderAllStages();
+    };
+  </script>
+</body>
+</html>
